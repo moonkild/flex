@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<title>愛情百科｜川川 × 翔翔</title>
+
+<!-- 🩵字體載入（Wiki 風 Noto Sans TC） -->
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+<style>
+    body {
+        font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+        background: #f8f9fa;
+        color: #202122;
+        margin: 0;
+        padding: 0;
+    }
+    .page {
+        max-width: 960px;
+        margin: 0 auto;
+        padding: 1.5rem;
+        background: #ffffff;
+        border-left: 1px solid #a2a9b1;
+        border-right: 1px solid #a2a9b1;
+        min-height: 100vh;
+    }
+    h1 {
+        font-size: 2rem;
+        border-bottom: 1px solid #a2a9b1;
+        margin-bottom: 0.3rem;
+    }
+    h2 {
+        font-size: 1.4rem;
+        border-bottom: 1px solid #a2a9b1;
+        margin-top: 1.5rem;
+        margin-bottom: 0.5rem;
+    }
+    .lede {
+        font-size: 0.95rem;
+        margin-bottom: 1rem;
+    }
+    .infobox {
+        float: right;
+        width: 260px;
+        border: 1px solid #a2a9b1;
+        background: #f8f9fa;
+        padding: 6px;
+        margin: 0 0 1rem 1rem;
+        font-size: 0.85rem;
+        text-align: center;
+    }
+    .infobox img {
+        width: 100%;
+        height: auto;
+        margin-bottom: 4px;
+        border: 1px solid #a2a9b1;
+    }
+
+    /* 事件圖片樣式 */
+    .event-img-group {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 6px;
+    }
+    .event-img {
+        max-width: 160px;
+        border: 1px solid #a2a9b1;
+        border-radius: 4px;
+        display: block;
+        height: auto;
+    }
+
+    /* 收合區塊的樣式（模擬 wiki 折疊） */
+    summary {
+        cursor: pointer;
+        font-weight: bold;
+        padding: 4px 0;
+    }
+    summary:hover {
+        background: #f3f4f6;
+    }
+    .year-block {
+        border: 1px solid #a2a9b1;
+        background: #f8f9fa;
+        padding: 6px 10px;
+        margin-top: 0.5rem;
+        font-size: 0.95rem;
+    }
+    .month-block {
+        margin-left: 1rem;
+        margin-top: 0.3rem;
+    }
+    ul {
+        margin-top: 0.3rem;
+        margin-bottom: 0.8rem;
+    }
+    li {
+        margin-bottom: 0.35rem;
+    }
+    .clear {
+        clear: both;
+    }
+</style>
+</head>
+
+<body>
+<div class="page">
+    <h1>愛情百科</h1>
+    <p class="lede">
+        《愛情百科》記錄了川川與翔翔在一起的點滴，包括重要事件、甜蜜日常與一起成長的足跡。  
+        本頁為 <strong>2025 年大事紀</strong>。
+    </p>
+
+    <!-- 右側資訊框（含你們的合照） -->
+    <div class="infobox">
+        <img src="love2025.jpg" alt="川川 × 翔翔 2025 甜甜合照">
+        <div><strong>川川 × 翔翔</strong></div>
+        <div>2025 年甜甜合照</div>
+    </div>
+
+    <h2>大事紀</h2>
+    <div id="timeline"></div>
+
+    <div class="clear"></div>
+</div>
+
+<script>
+/* ① 大事紀資料區 */
+const loveData = {
+  year: 2025,
+  months: [
+    {
+      monthLabel: "1 月",
+      events: [
+        { date: "1 月 1 日", text: "恭喜在一起滿一年，有特休!!一起去吃 Häagen-Dazs 的冰淇淋。" },
+        { date: "1 月 5 日", text: "川川畫了翔翔生日賀圖的草稿。" },
+        { 
+          date: "1 月 11 日",
+          text: "生日賀圖上線，一起吃生日大餐＋小蛋糕。",
+          // 這裡放兩張圖片：KAPIPIKA.png 和 Cake.jpg
+          img: ["KAPIPIKA.png", "Cake.jpg"]
+        },
+        { 
+          date: "1 月 25 日",
+          text: "一起去台南玩，回到成大，被迫走入『考試不會過』的雕像中。",
+          img: ["NCKU.jpg", "NCKU2.jpg"]
+        },
+        { date: "1 月 26 日", text: "台南二日遊第二天，吃了好多好吃的美食。" },
+        {
+          date: "1 月 27 日",
+          text: '台南行 Day 3，<a href="https://www.chimeimuseum.org/" target="_blank">奇美博物館</a> 超級美 >v<。'
+        }
+      ]
+    },
+
+    {
+      monthLabel: "2 月",
+      events: [
+        { date: "2 月 14 日", text: "情人節快樂 ♡。" },
+        { 
+          date: "2 月 23 日",
+          text: "第一次一起唱歌，川川穿裙子結果冷到爆 XD。",
+          img: ["75DB0BB9-C4A3-4F98-A39A-83168B0B6AE6.jpg"]
+        },
+        { 
+          date: "2 月 25 日",
+          text: "雖然沒見面，但川川收到 T1 五星外套！值得紀念🌟🌟🌟🌟🌟",
+          img: ["8247BFBC-871C-45D9-AEFC-ACC6DA14A1BF.jpg"]
+        },
+      ]
+    },
+    {
+      monthLabel: "3 月",
+      events: [
+        { date: "3 月 14 日", text: "甜甜的白色情人節。" },
+        { date: "3 月 15 日", 
+          text: "北投一日遊：泡溫泉、地熱谷、陶板屋。", 
+          img: ["4EA538D4.jpg"]
+        },
+      ]
+    },
+    {
+      monthLabel: "4 月",
+      events: [
+        { date: "4 月 12–13 日", text: "住翔翔家一晚，隔天吃甜點。" },
+        { date: "4 月 20 日", text: "翔翔剪了超帥的新髮型 (*‘ v`* )。" }
+      ]
+    },
+    {
+      monthLabel: "5 月",
+      events: [
+        { date: "5 月 7 日", 
+          text: "沒什麼，紀錄一下我的 Faker 生日。", 
+          img: ["FAKER.jpg"]
+        },
+        { date: "5 月 18 日", 
+          text: "一起去大哥吉拉周邊逛逛!!",
+          img: ["0518.jpg"]
+        },
+        { date: "5 月 25 日", text: "我偷偷買了一雙和你一模一樣的鞋子(*´∀`)~♥" }
+      ]
+    }, 
+    {
+      monthLabel: "6 月",
+      events: [
+        { date: "6 月 24 日", 
+          text: "去了期待已久的饗饗，而且意外坐在風景非常漂亮的位子。",
+          img: ["10C65967.jpg", "C22C40CD.jpg", "32FC21B3.jpg", "73AE2A01.jpg"]
+    },
+        { date: "6 月 24 日", text: "大危機!!我們進入了磨合期😢" },
+        { date: "6 月 24 日", text: "第一次看到你落淚，讓我相當心疼又不知所措😭。" }
+      ]
+    },
+    {
+      monthLabel: "7 月",
+      events: [
+        { date: "7 月 1 日 ~ 7 月 31 日", text: "七月，是個稍微艱難的月份...我們在「是否該繼續走下去」中做抉擇😭我們哭了又笑、笑了又哭" },
+        { date: "7 月 26 日", 
+          text: "沒什麼特別的，僅此紀念Faker IG 200萬粉絲",
+          img: ["EEF0D2D5.png"]
+    },
+
+      ]
+    },
+    {
+      monthLabel: "8 月",
+      events: [
+        { date: "8 月 1 日", text: "磨合期持續，老實說，我每天都活在不安和難過中😰...我想...你也一樣吧?活在不確定感中。😞" },
+        { date: "8 月 1 日", text: "你是怎麼想的呢?我只記得，真的很不想跟你分開😢於是我們試了各種方法。" },
+        { 
+          date: "8 月 11 日",
+          text: "試了很多方法，最後想到了🔴🟠🟢的方式來管理我們的互動量，似乎拯救了我們!!記得現在也可以用喔!如果需要的話❤️‍🩹。",
+          // 這裡放兩張圖片：KAPIPIKA.png 和 Cake.jpg
+          img: ["7FE73E2B.jpg", "19A59C0B.jpg"]
+        },
+        { 
+          date: "8 月 29 日",
+          text: "我們的第二個七夕❤️",
+          img: ["8C3F5DF8.jpg", "16F81046.jpg"]
+        },
+         { 
+          date: "8 月 30 日",
+          text: "一起去西門吃佐藤咖哩和咖啡廳，有人不知道怎麼喝開心果奶蓋🤡",
+          img: ["2163F5ED.jpg", "5438CD52.jpg", "1C002311.jpg"]
+        },
+
+      ]
+    },
+
+   {
+      monthLabel: "9 月",
+      events: [
+        { date: "9 月 7 日", 
+          text: "我們沒見面，但是這張長髮公主太讚了，必須貼上來XD",
+          img: ["8B0C10EB.jpg"]
+        },
+        { date: "9 月 20 日", 
+          text: "好想你喔!這次是你挑的地點，我們一起去LALAPORT吃蛋包飯，還去大湖公園附近散步，然後...我的腳讓山上的蚊子得以飽餐一頓QwQ",
+          img: ["95718FFB.jpg", "3B756D04.jpg"]
+        },
+        { 
+          date: "9 月 22 日",
+          text: "腳好癢😱。",
+          img: ["D709F265.jpg"]
+        },
+
+      ]
+    },
+
+    {
+      monthLabel: "10 月",
+      events: [
+         { date: "10 月 10 日", 
+          text: "放假啦!!!我們一起去礁溪泡溫泉、住宿、逛街。兩個人還在宜蘭夜市當小丑，笑死🤡",
+          img: ["C876B336.jpg", "9F92C731.jpg"]
+         },
+
+      ]
+    },
+    {
+      monthLabel: "11 月",
+      events: [
+        { date: "11 月 9 日", 
+          text: "大日子!!!恭喜我的英雄Faker奪得生涯第六冠!!!!👑🌟🌟🌟🌟🌟🌟🏆",
+          img: ["B27A1FF2.jpg", "EFDB3BB4.jpg", "87233000.jpg", "13E67760.jpg"]
+        },
+
+         { date: "11 月 18 日", text: "川川生日月！笨貓生日快樂!!🐱🐱" },
+      ]
+    },
+    {
+      monthLabel: "12 月",
+      events: [
+        { date: "12 月 31 日", text: "一起迎接新的一年，回頭看，發現我們一起走了這麼遠。" }
+      ]
+    }
+  ]
+};
+
+/* ② 自動生成＋可收合的大事紀 */
+function renderTimeline(data) {
+  const timeline = document.getElementById("timeline");
+
+  // 年份外層（可以整年收合）
+  const yearDetails = document.createElement("details");
+  yearDetails.open = true;  // 一開始展開，如果想預設收起就改成 false
+  yearDetails.className = "year-block";
+
+  const yearSummary = document.createElement("summary");
+  yearSummary.textContent = data.year + " 年大事紀";
+  yearDetails.appendChild(yearSummary);
+
+  // 每個月份一個內層 details
+  data.months.forEach(month => {
+    const monthDetails = document.createElement("details");
+    monthDetails.open = false; // 想讓月份預設展開就改成 true
+    monthDetails.className = "month-block";
+
+    const monthSummary = document.createElement("summary");
+    monthSummary.textContent = month.monthLabel;
+    monthDetails.appendChild(monthSummary);
+
+    const ul = document.createElement("ul");
+    month.events.forEach(ev => {
+      const li = document.createElement("li");
+
+      // 先放日期＋文字
+      li.innerHTML = `<strong>${ev.date}：</strong> ${ev.text}`;
+
+      // 再放圖片（如果有的話）
+      if (ev.img) {
+        const group = document.createElement("div");
+        group.className = "event-img-group";
+
+        const imgList = Array.isArray(ev.img) ? ev.img : [ev.img];
+
+        imgList.forEach(src => {
+          const imgEl = document.createElement("img");
+          imgEl.src = src;
+          imgEl.className = "event-img";
+          group.appendChild(imgEl);
+        });
+
+        li.appendChild(group);
+      }
+
+      ul.appendChild(li);
+    });
+
+    monthDetails.appendChild(ul);
+    yearDetails.appendChild(monthDetails);
+  });
+
+  timeline.appendChild(yearDetails);
+}
+
+renderTimeline(loveData);
+</script>
+
+</body>
+</html>
